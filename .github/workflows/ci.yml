@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify greeting file
+        run: |
+          test -f greeting.md
+          grep -q "Hello" greeting.md
+          echo "greeting.md verified successfully"
